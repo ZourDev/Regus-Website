@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regus — Book a Tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #E8192C;
+      --black: #111111;
+      --dark: #1C1C1C;
+      --gray: #6B7280;
+      --light: #F9FAFB;
+      --border: #E5E7EB;
+      --white: #FFFFFF;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--black);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 2rem;
+      height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .nav-logo img { height: 36px; width: auto; }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none; color: var(--dark);
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--red); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.7rem 1.6rem; border-radius: 6px;
+      font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: all 0.2s; border: none;
+    }
+
+    .btn-primary {
+      background: var(--red); color: var(--white);
+    }
+    .btn-primary:hover { background: #c9151f; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(232,25,44,0.3); }
+
+    .btn-outline {
+      background: transparent; color: var(--dark);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--dark); }
+
+    .btn-large { padding: 1rem 2.2rem; font-size: 1rem; border-radius: 8px; }
+
+    /* ── HERO ── */
+    .hero {
+      padding-top: 72px;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 0;
+    }
+
+    .hero-left {
+      padding: 5rem 4rem 5rem 6rem;
+      display: flex; flex-direction: column; gap: 2rem;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 1rem; border-radius: 100px;
+      background: rgba(232,25,44,0.08); color: var(--red);
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      width: fit-content;
+    }
+
+    .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3.5rem);
+      font-weight: 900; line-height: 1.08;
+      letter-spacing: -0.03em; color: var(--black);
+    }
+
+    .hero h1 em { font-style: normal; color: var(--red); }
+
+    .hero p {
+      font-size: 1.1rem; color: var(--gray);
+      line-height: 1.7; max-width: 440px; font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+    }
+
+    .hero-trust {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding-top: 0.5rem;
+    }
+
+    .hero-trust-avatars {
+      display: flex;
+    }
+
+    .hero-trust-avatars span {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 2px solid var(--white);
+      background: var(--red); color: white;
+      font-size: 0.6rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin-left: -8px;
+    }
+    .hero-trust-avatars span:first-child { margin-left: 0; }
+
+    .hero-trust p {
+      font-size: 0.82rem; color: var(--gray); font-weight: 500; max-width: none; line-height: 1.4;
+    }
+
+    .hero-trust p strong { color: var(--black); }
+
+    .hero-right {
+      position: relative; height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+    }
+
+    .hero-right-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(255,255,255,0.15), transparent);
+    }
+
+    .hero-card {
+      position: absolute; bottom: 3rem; left: 2rem;
+      background: white; border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      display: flex; align-items: center; gap: 1rem;
+      min-width: 240px;
+    }
+
+    .hero-card-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(232,25,44,0.1);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .hero-card-icon svg { width: 22px; height: 22px; color: var(--red); }
+
+    .hero-card-text p { font-size: 0.7rem; color: var(--gray); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
+    .hero-card-text strong { font-size: 1rem; font-weight: 800; color: var(--black); }
+
+    /* ── STATS ── */
+    .stats {
+      background: var(--black);
+      padding: 4rem 2rem;
+    }
+
+    .stats-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem; text-align: center;
+    }
+
+    .stat-item {}
+    .stat-item .num {
+      font-size: 3rem; font-weight: 900;
+      color: var(--white); letter-spacing: -0.04em; line-height: 1;
+    }
+    .stat-item .num span { color: var(--red); }
+    .stat-item p { color: #9CA3AF; font-size: 0.9rem; margin-top: 0.5rem; font-weight: 400; }
+
+    /* ── FEATURES ── */
+    .features {
+      padding: 7rem 2rem;
+      background: var(--light);
+    }
+
+    .section-label {
+      text-align: center; margin-bottom: 1rem;
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.15em; color: var(--red);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+      color: var(--black); margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      text-align: center; color: var(--gray);
+      font-size: 1rem; max-width: 520px;
+      margin: 0 auto 4rem; line-height: 1.7;
+    }
+
+    .features-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    }
+
+    .feature-card {
+      background: var(--white); border-radius: 16px;
+      padding: 2.5rem; border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(232,25,44,0.08);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .feature-icon svg { width: 24px; height: 24px; color: var(--red); }
+
+    .feature-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .feature-card p { color: var(--gray); font-size: 0.9rem; line-height: 1.7; }
+
+    /* ── GALLERY ── */
+    .gallery { padding: 7rem 2rem; }
+
+    .gallery-grid {
+      max-width: 1200px; margin: 3rem auto 0;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      grid-template-rows: 340px 340px;
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      border-radius: 16px; overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    .gallery-item.tall { grid-row: span 2; }
+
+    .gallery-label {
+      position: absolute; bottom: 1.25rem; left: 1.25rem;
+      background: rgba(0,0,0,0.65); backdrop-filter: blur(8px);
+      color: white; font-size: 0.75rem; font-weight: 600;
+      padding: 0.4rem 0.9rem; border-radius: 100px;
+    }
+
+    /* ── BOOKING FORM ── */
+    .booking {
+      padding: 7rem 2rem;
+      background: var(--light);
+    }
+
+    .booking-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.1fr;
+      gap: 5rem; align-items: center;
+    }
+
+    .booking-left {}
+    .booking-left h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .booking-left h2 em { font-style: normal; color: var(--red); }
+    .booking-left p { color: var(--gray); font-size: 1rem; line-height: 1.7; margin-bottom: 2rem; }
+
+    .booking-perks { display: flex; flex-direction: column; gap: 1rem; }
+    .perk {
+      display: flex; align-items: flex-start; gap: 0.85rem;
+    }
+    .perk-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(232,25,44,0.1);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .perk-icon svg { width: 16px; height: 16px; color: var(--red); }
+    .perk-text strong { font-size: 0.9rem; font-weight: 600; display: block; margin-bottom: 0.15rem; }
+    .perk-text span { font-size: 0.83rem; color: var(--gray); }
+
+    .booking-form {
+      background: var(--white); border-radius: 20px;
+      padding: 2.5rem; border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+    }
+
+    .booking-form h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.4rem; }
+    .booking-form .form-sub { color: var(--gray); font-size: 0.85rem; margin-bottom: 2rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.1rem; }
+
+    .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--dark); }
+
+    .form-group input,
+    .form-group select {
+      padding: 0.75rem 1rem; border-radius: 8px;
+      border: 1.5px solid var(--border); font-size: 0.9rem;
+      font-family: 'Inter', sans-serif; color: var(--black);
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none; -webkit-appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(232,25,44,0.1);
+    }
+
+    .form-group input::placeholder { color: #9CA3AF; }
+
+    .form-submit {
+      width: 100%; padding: 1rem;
+      background: var(--red); color: white;
+      border: none; border-radius: 8px;
+      font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s;
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover { background: #c9151f; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(232,25,44,0.35); }
+
+    .form-note { text-align: center; font-size: 0.75rem; color: var(--gray); margin-top: 1rem; }
+
+    /* ── SUCCESS ── */
+    .success-msg {
+      display: none; text-align: center; padding: 2rem;
+    }
+    .success-msg .checkmark {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: rgba(232,25,44,0.1);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.25rem;
+    }
+    .success-msg .checkmark svg { width: 28px; height: 28px; color: var(--red); }
+    .success-msg h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .success-msg p { color: var(--gray); font-size: 0.9rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black); color: #9CA3AF;
+      padding: 3rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+
+    .footer-logo img { height: 28px; filter: brightness(0) invert(1); opacity: 0.7; }
+
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { color: #9CA3AF; text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+    .footer-links a:hover { color: white; }
+
+    .footer-copy { font-size: 0.8rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 3rem 2rem; }
+      .hero-right { height: 60vw; min-height: 300px; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      .features-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .gallery-item.tall { grid-row: span 1; height: 300px; }
+      .gallery-item { height: 260px; }
+      .booking-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2rem; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .stat-item .num { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="#"><img src="assets/logo.png" alt="Regus"></a>
+      <ul class="nav-links">
+        <li><a href="#features">Why Regus</a></li>
+        <li><a href="#spaces">Our Spaces</a></li>
+        <li><a href="#booking">Pricing</a></li>
+      </ul>
+      <a class="btn btn-primary" href="#booking">Book a Tour</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span></span> Now taking tour bookings
+      </div>
+      <h1>Your next office.<br><em>Already waiting</em><br>for you.</h1>
+      <p>Premium, fully-serviced workspaces in landmark buildings. Move in today — no setup, no stress, no long leases.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-large" href="#booking">Book a Free Tour</a>
+        <a class="btn btn-outline btn-large" href="#spaces">See Our Spaces</a>
+      </div>
+      <div class="hero-trust">
+        <div class="hero-trust-avatars">
+          <span>JM</span><span>AR</span><span>SK</span><span>+</span>
+        </div>
+        <p><strong>3,000+ businesses</strong> have toured<br>and never looked back.</p>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="assets/building.png" alt="Regus landmark building">
+      <div class="hero-right-overlay"></div>
+      <div class="hero-card">
+        <div class="hero-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="hero-card-text">
+          <p>Heritage locations</p>
+          <strong>4,000+ globally</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="num">4<span>K</span><span style="color:#fff">+</span></div>
+        <p>Locations worldwide</p>
+      </div>
+      <div class="stat-item">
+        <div class="num">120<span>+</span></div>
+        <p>Countries</p>
+      </div>
+      <div class="stat-item">
+        <div class="num">30<span>+</span></div>
+        <p>Years in business</p>
+      </div>
+      <div class="stat-item">
+        <div class="num">8<span>M</span><span style="color:#fff">+</span></div>
+        <p>Customers served</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <p class="section-label">Why choose Regus</p>
+    <h2 class="section-title">Everything you need.<br>Nothing you don't.</h2>
+    <p class="section-sub">From a single desk to an entire floor — Regus gives you a professional workspace that works as hard as you do.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Move-In Ready</h3>
+        <p>Fully furnished, high-speed Wi-Fi, and IT support on day one. Walk in and start working — zero setup required.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Flexible Terms</h3>
+        <p>Month-to-month, 6-month, or annual — you choose. Scale up or down as your team grows, with no penalty.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Premium Technology</h3>
+        <p>Enterprise-grade internet, video-conferencing suites, printing, and 24/7 access from any Regus location globally.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Community &amp; Networking</h3>
+        <p>Join a global network of 8M+ professionals. Events, connections, and collaboration built into your membership.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Prime Locations</h3>
+        <p>Landmark addresses in city centres, business districts, and transport hubs — impress clients from day one.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <h3>All-Inclusive Pricing</h3>
+        <p>One simple monthly fee covers rent, utilities, reception, cleaning, and maintenance. No surprises on your bill.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="spaces">
+    <p class="section-label">Our spaces</p>
+    <h2 class="section-title">Spaces designed<br>for serious work.</h2>
+    <p class="section-sub">Every Regus location blends heritage architecture with modern-grade infrastructure.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item tall">
+        <img src="assets/office-interior.png" alt="Open plan office interior">
+        <div class="gallery-label">Open Plan Offices</div>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/office-lounge.png" alt="Collaborative lounge">
+        <div class="gallery-label">Collaborative Lounges</div>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/building.png" alt="Regus building exterior" style="object-position: top;">
+        <div class="gallery-label">Landmark Buildings</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="booking" id="booking">
+    <div class="booking-inner">
+      <div class="booking-left">
+        <h2>See it for yourself.<br><em>Book a free tour.</em></h2>
+        <p>Spend 30 minutes with one of our workspace advisors. Walk the space, ask anything, leave with a quote — zero obligation.</p>
+        <div class="booking-perks">
+          <div class="perk">
+            <div class="perk-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="perk-text">
+              <strong>Guided walk-through</strong>
+              <span>See every space type — private offices, hot desks, meeting rooms.</span>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="perk-text">
+              <strong>Same-day availability</strong>
+              <span>We confirm your slot within 2 hours of booking.</span>
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="perk-text">
+              <strong>No commitment required</strong>
+              <span>Get a tailored quote with no pressure to sign anything.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-form" id="bookingForm">
+        <h3>Book your tour</h3>
+        <p class="form-sub">Takes 60 seconds. We'll be in touch to confirm.</p>
+        <form id="tourForm" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" placeholder="Jane" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" placeholder="Smith" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" placeholder="jane@company.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+44 7700 000000">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">Preferred Date</label>
+              <input type="date" id="date" required>
+            </div>
+            <div class="form-group">
+              <label for="spaceType">Space Type</label>
+              <select id="spaceType">
+                <option value="">Select type</option>
+                <option>Private Office</option>
+                <option>Hot Desk</option>
+                <option>Coworking</option>
+                <option>Meeting Room</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="form-submit">Book My Free Tour &rarr;</button>
+          <p class="form-note">No spam. We'll only contact you about your tour.</p>
+        </form>
+        <div class="success-msg" id="successMsg">
+          <div class="checkmark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>Tour request received!</h3>
+          <p>We'll confirm your slot within 2 hours.<br>Check your email for next steps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="assets/logo.png" alt="Regus">
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Locations</a>
+        <a href="#">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Regus. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Set min date to today
+    const dateInput = document.getElementById('date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+
+    function submitForm(e) {
+      e.preventDefault();
+      document.getElementById('tourForm').style.display = 'none';
+      const msg = document.getElementById('successMsg');
+      msg.style.display = 'block';
+    }
+
+    // Smooth active nav on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--red)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
